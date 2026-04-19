@@ -1,0 +1,6 @@
+config.json
+apps.json
+launcher_log.json
+last_run.json
+__pycache__/
+*.pyc

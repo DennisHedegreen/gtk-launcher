@@ -1,0 +1,16 @@
+{
+  "_meta": { "name": "Light", "author": "gtk-launcher" },
+  "BG":     "#f4f4f8",
+  "BG2":    "#e8e8f0",
+  "BG3":    "#ececf4",
+  "FG":     "#2a2a3a",
+  "BRIGHT": "#0a0a1a",
+  "GREEN":  "#0a7a3a",
+  "DIM":    "#8888a0",
+  "BORDER": "#c8c8d8",
+  "SIGNAL": "#0070c0",
+  "RED":    "#c0182f",
+  "ORANGE": "#b06000",
+  "PURPLE": "#6030c0",
+  "WHITE":  "#0a0a1a"
+}

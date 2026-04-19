@@ -1,0 +1,16 @@
+{
+  "_meta": { "name": "Dark", "author": "gtk-launcher" },
+  "BG":     "#08080b",
+  "BG2":    "#131318",
+  "BG3":    "#0e0e13",
+  "FG":     "#b0b0be",
+  "BRIGHT": "#e0e0ec",
+  "GREEN":  "#22d966",
+  "DIM":    "#5a5a6e",
+  "BORDER": "#1e1e2a",
+  "SIGNAL": "#58d1ff",
+  "RED":    "#e8364f",
+  "ORANGE": "#f0a830",
+  "PURPLE": "#9b6dff",
+  "WHITE":  "#f0f0f8"
+}

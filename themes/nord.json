@@ -1,0 +1,16 @@
+{
+  "_meta": { "name": "Nord", "author": "gtk-launcher" },
+  "BG":     "#2e3440",
+  "BG2":    "#3b4252",
+  "BG3":    "#343a46",
+  "FG":     "#d8dee9",
+  "BRIGHT": "#eceff4",
+  "GREEN":  "#a3be8c",
+  "DIM":    "#616e88",
+  "BORDER": "#434c5e",
+  "SIGNAL": "#88c0d0",
+  "RED":    "#bf616a",
+  "ORANGE": "#d08770",
+  "PURPLE": "#b48ead",
+  "WHITE":  "#eceff4"
+}
