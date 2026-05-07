@@ -13,7 +13,7 @@ Built and maintained by [Hedegreen Research](https://hedegreenresearch.com).
 - **Data-driven apps** — add, edit, and remove apps from the UI, no code changes needed
 - **Built-in Claude and Codex CLI** — AI assistants ready to go from day one
 - **Browser mode buttons** — open URLs in Firefox profile 1, profile 2, Firefox incognito, or Chrome incognito
-- **Streamlit support** — launch Python web apps and auto-open them in the browser
+- **Streamlit support** — launch Python web apps and auto-open them in the browser; add `cloud_url` to show a `↗` button that opens the hosted version
 - **Daily scripts** — mark scripts to run once a day, auto-triggered around 13:00 with a random offset
 - **Embedded terminal** — full VTE terminal with tabs, scrollback, and right-click copy/paste
 - **Activity log** — timestamped history of everything you launched
@@ -82,6 +82,8 @@ Open **SETTINGS → APPS** and fill in the form:
 | type | `terminal`, `browser`, or `streamlit` |
 | daily | Run automatically once per day |
 | ping | Periodically check if a URL is reachable |
+| ping_url | URL to check when `ping` is true |
+| cloud_url | Streamlit only — adds a `↗` button to open the cloud-hosted version |
 | track run | Show a dot indicating if the app has been opened today |
 | 🔒 protected | Require confirmation before deleting |
 
@@ -142,6 +144,7 @@ gtk-launcher/
 ├── icon.svg           # App icon
 ├── locales/           # Language files (one JSON per language)
 ├── themes/            # Color theme files (one JSON per theme)
+├── CHANGELOG.md       # Version history
 ├── config.json        # Generated on first run (gitignored)
 ├── apps.json          # Your apps (gitignored)
 ├── launcher_log.json  # Activity log (gitignored)
@@ -153,3 +156,4 @@ gtk-launcher/
 ## License
 
 MIT
+
