@@ -380,8 +380,9 @@ def ping_one(name, url):
     _apply_dot(name, cloud_status[name])
 
 def ping_all():
-    for name, url in [(a["name"], a["url"]) for a in load_apps() if a.get("ping")]:
-        ping_one(name, url)
+    for a in load_apps():
+        if a.get("ping") and a.get("ping_url"):
+            ping_one(a["name"], a["ping_url"])
 
 def ping_loop():
     while True:
@@ -594,7 +595,7 @@ def make_section(box, title):
     box.pack_start(sep, False, False, 0)
 
 
-def _make_row(box, label, callback, cloud_key=None, run_key=None, mode_buttons=False, url_fn=None):
+def _make_row(box, label, callback, cloud_key=None, run_key=None, mode_buttons=False, url_fn=None, cloud_url=None):
     eb = Gtk.EventBox()
     eb.get_style_context().add_class("app-btn-row")
     inner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
@@ -617,6 +618,15 @@ def _make_row(box, label, callback, cloud_key=None, run_key=None, mode_buttons=F
     lbl_widget.set_hexpand(True)
     lbl_widget.set_margin_start(6 if mode_buttons else 0)
     inner.pack_start(lbl_widget, True, True, 0)
+
+    if cloud_url:
+        cloud_btn = Gtk.Button(label="↗")
+        cloud_btn.get_style_context().add_class("mode-btn")
+        cloud_btn.set_relief(Gtk.ReliefStyle.NONE)
+        cloud_btn.set_can_focus(False)
+        cloud_btn.set_tooltip_text(cloud_url)
+        cloud_btn.connect("clicked", lambda _, u=cloud_url: open_browser(u, "1"))
+        inner.pack_end(cloud_btn, False, False, 0)
 
     if cloud_key:
         cloud_status[cloud_key] = "?"
@@ -679,12 +689,14 @@ def _populate_launch_box(box):
                           cloud_key=name if app.get("ping") else None,
                           mode_buttons=True, url_fn=lambda u=url: u)
             elif typ == "streamlit":
-                port = int(app.get("port", 8080))
-                path = app.get("cmd", "")
+                port      = int(app.get("port", 8080))
+                path      = app.get("cmd", "")
+                cloud_url = app.get("cloud_url", "")
                 _make_row(box, name,
                           lambda n=name, p=path, po=port: launch_streamlit(n, p, po),
                           cloud_key=name if app.get("ping") else None,
-                          mode_buttons=True, url_fn=lambda po=port: f"http://localhost:{po}")
+                          mode_buttons=True, url_fn=lambda po=port: f"http://localhost:{po}",
+                          cloud_url=cloud_url)
             elif typ == "terminal":
                 cmd     = app.get("cmd", "")
                 run_key = name if app.get("track_run") else None
